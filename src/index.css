@@ -97,3 +97,8 @@ article span.bg-taupe-900{background-color:#eef0e6!important;color:#4f6b4c!impor
 footer *{color:#574335!important}
 footer .font-serif,footer h3{color:#2e2118!important}
 footer a:hover{color:#9a5b2e!important}
+
+#top div:has(>h1){padding-left:6vw!important;padding-right:3rem!important;box-sizing:border-box}
+@media (max-width:1023px){#top div:has(>h1){padding-left:1.5rem!important;padding-right:1.5rem!important}}
+
+
