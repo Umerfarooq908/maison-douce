@@ -103,3 +103,26 @@ a[href*="wa.me"][class*="fixed"]{background:linear-gradient(95deg,#4a6346,#6e8b6
 
 @media (max-width:640px){#top h1{font-size:2.75rem!important}header a[href="#top"]{font-size:1.3rem!important}main h2{font-size:2rem!important}article{padding:.5rem .5rem .9rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Hero: full-bleed photo banner with white text, no beige panel.
+   hero.jpg fills the whole section edge to edge as a softened cover layer
+   behind the text, while the same photo stays sharp on the right so the
+   purse and chain bracelet are not cropped out of the wide banner. */
+#top{position:relative;display:flex;align-items:center;min-height:620px;overflow:hidden;background:#2e2015!important;color:#fff}
+#top::before{content:"";position:absolute;inset:-24px;z-index:0;background-image:url("../public/hero.jpg");background-size:cover;background-position:72% 38%;filter:blur(3px) brightness(.6) saturate(1.05);transform:scale(1.04);pointer-events:none}
+#top::after{content:"";position:absolute;inset:0;width:auto;height:auto;z-index:2;border:none;border-radius:0;background:linear-gradient(90deg,rgba(28,16,7,.9) 0%,rgba(40,25,13,.76) 34%,rgba(46,32,21,.44) 55%,rgba(46,32,21,.1) 78%,rgba(46,32,21,0) 100%);pointer-events:none}
+#top>div{position:relative;z-index:3;width:100%}
+#top>div>div:last-child{position:static}
+#top img{position:absolute;top:0;right:0;z-index:1;width:52%;height:100%;max-width:none;object-fit:cover;object-position:56% 36%;border:none!important;border-radius:0!important;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+#top img:hover{transform:none}
+#top h1{color:#fff!important;background:none;-webkit-text-fill-color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+#top p{color:rgba(255,255,255,.94)!important;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+#top>div>div:first-child>p:first-child{color:#fff!important}
+#top li{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+#top li svg{color:#f3cf9a!important}
+#top a[href="#shop"]{background:#fff!important;color:#402d1e!important;border-color:#fff!important}
+#top a[href="#shop"]:hover{background:#f6ead8!important}
+#top a[href*="wa.me"]{border:1px solid rgba(255,255,255,.4)!important}
+#top>div>div:last-child>div{position:absolute;right:1.5rem;left:auto;bottom:1.5rem;z-index:4;background:rgba(255,255,255,.94)!important;color:#402d1e!important;box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
+@media (max-width:1023px){#top{min-height:640px}#top img{width:100%;object-position:64% 22%;-webkit-mask-image:none;mask-image:none}#top::after{background:linear-gradient(180deg,rgba(28,16,7,.86) 0%,rgba(40,25,13,.74) 52%,rgba(40,25,13,.5) 100%)}}
+@media (max-width:640px){#top>div>div:last-child>div{display:none}}
