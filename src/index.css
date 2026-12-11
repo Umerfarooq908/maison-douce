@@ -90,3 +90,17 @@ a[href*="wa.me"][class*="fixed"]{box-shadow:0 18px 36px -10px rgba(18,140,75,.75
 
 @media (max-width:640px){#top h1{font-size:2.75rem!important}header a[href="#top"]{font-size:1.3rem!important}main h2{font-size:2rem!important}article{padding:.5rem .5rem .9rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Header/trust-bar and tile corrections */
+header>div:first-child{background:transparent!important}
+header>div:first-child,header>div:first-child *{color:#fdf0e4!important}
+header button[aria-pressed="true"]{background:linear-gradient(95deg,#d9ae5f,#e8c98a)!important;color:#360e24!important;font-weight:700}
+header+div{background:linear-gradient(90deg,#a8782c,#e8c98a 35%,#d9ae5f 65%,#a8782c)!important;border:none!important}
+header+div,header+div *{color:#360e24!important;font-weight:600;letter-spacing:.03em}
+#occasions h2::after{margin-inline:auto}
+#occasions button:nth-of-type(1){background:linear-gradient(135deg,#a02a55,#e88ca9)!important}
+#occasions button:nth-of-type(2){background:linear-gradient(135deg,#4a1530,#8a3b5e)!important}
+#occasions button:nth-of-type(3){background:linear-gradient(135deg,#a8782c,#d9ae5f)!important}
+#occasions button:nth-of-type(4){background:linear-gradient(135deg,#73294e,#c13a68)!important}
+#occasions button:nth-of-type(5){background:linear-gradient(135deg,#8a3b5e,#d95d87)!important}
+#occasions button:nth-of-type(6){background:linear-gradient(135deg,#360e24,#a8782c)!important}
+article h3{font-size:1.02rem;line-height:1.3}
