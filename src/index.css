@@ -2,105 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Maison Douce — rich, warm, premium theme: deep plum, rose and soft gold on warm ivory */
-:root{--plum:#360e24;--plum2:#5e1e3e;--rose:#c13a68;--rose2:#e88ca9;--gold:#c2913f;--gold2:#e8c98a;--ivory:#fff9f1}
+/* Maison Douce - soft leather theme: warm cream, sand, tan, caramel, cognac and chocolate brown, muted bronze accent */
+:root{--chocolate:#2e2015;--brown:#402d1e;--cognac:#8a5527;--caramel:#c68b4e;--tan:#d9a86c;--sand:#ebd9be;--cream:#fffbf3;--bronze:#a9874f}
 html{scroll-behavior:smooth}
-body{-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#fff9f1 0%,#fdeef3 55%,#fdf0e4 100%);color:#360e24;font-family:Jost,system-ui,sans-serif}
-::selection{background:#c13a68;color:#fff}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#fdeef3}::-webkit-scrollbar-thumb{background:linear-gradient(#8a3b5e,#c13a68);border-radius:99px}
+body{-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#fffbf3 0%,#f6ead8 55%,#f1e0c8 100%);color:#402d1e;font-family:Jost,system-ui,sans-serif}
+::selection{background:#c68b4e;color:#fffbf3}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#f6ead8}::-webkit-scrollbar-thumb{background:linear-gradient(#a96f35,#c68b4e);border-radius:99px}
 
-/* ---------- Header: deep plum, gold trust bar, glass shadow ---------- */
-header{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#2b0a1c 0%,#4a1530 45%,#73294e 100%)!important;border-bottom:2px solid rgba(217,174,95,.65)!important;box-shadow:0 14px 34px -14px rgba(43,10,28,.65);backdrop-filter:blur(10px)}
-header>div:first-child{background:linear-gradient(90deg,#a8782c,#e8c98a 35%,#d9ae5f 65%,#a8782c)!important;border:none!important}
-header>div:first-child,header>div:first-child *{color:#360e24!important;font-weight:600;letter-spacing:.04em}
-header a,header button,header span,header svg{color:#fdf0e4!important}
-header a:hover,header button:hover{color:#e8c98a!important}
-header a[href="#top"]{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:1.65rem!important;letter-spacing:.06em;background:linear-gradient(90deg,#fff9f1,#e8c98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* Header: rich chocolate/cognac leather, cream text, tan trust bar */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#3a2818 0%,#4a3220 45%,#5d3f27 100%)!important;border-bottom:2px solid rgba(194,160,107,.65)!important;box-shadow:0 14px 34px -14px rgba(46,32,21,.55);backdrop-filter:blur(10px)}
+header>div:first-child{background:transparent!important}
+header>div:first-child,header>div:first-child *{color:#fffbf3!important;font-weight:600;letter-spacing:.04em}
+header+div{background:linear-gradient(90deg,#e2c9a4,#f0dfc2 35%,#ebd9be 65%,#e2c9a4)!important;border:none!important}
+header+div,header+div *{color:#402d1e!important;font-weight:600;letter-spacing:.03em}
+header a,header button,header span,header svg{color:#fffbf3!important}
+header a:hover,header button:hover{color:#e8c9a0!important}
+header a[href="#top"]{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:1.65rem!important;letter-spacing:.06em;background:linear-gradient(90deg,#fffbf3,#d8b98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 header nav a{position:relative;padding:.35rem .1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
-header nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#e8c98a,#e88ca9);transition:width .3s}
+header nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#d8b98a,#c68b4e);transition:width .3s}
 header nav a:hover::after{width:100%}
-header input{background:rgba(255,249,241,.12)!important;border:1px solid rgba(232,201,138,.55)!important;color:#fff9f1!important;border-radius:999px!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.25)}
-header input::placeholder{color:rgba(253,240,228,.75)!important}
+header input{background:rgba(255,251,243,.12)!important;border:1px solid rgba(216,185,138,.55)!important;color:#fffbf3!important;border-radius:999px!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.25)}
+header input::placeholder{color:rgba(240,226,208,.75)!important}
 header button{border-radius:999px}
-header nav[aria-label="Mobile"]{background:linear-gradient(180deg,#4a1530,#360e24)!important;border-top:1px solid rgba(232,201,138,.4)}
+header button[aria-pressed="true"]{background:linear-gradient(95deg,#d9a86c,#e8c9a0)!important;color:#2e2015!important;font-weight:700}
+header nav[aria-label="Mobile"]{background:linear-gradient(180deg,#4a3220,#2e2015)!important;border-top:1px solid rgba(216,185,138,.4)}
 
-/* ---------- Hero: gradient, pattern, big serif, strong CTAs ---------- */
-#top{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% 8%,rgba(232,140,169,.55),transparent 60%),radial-gradient(560px 380px at 4% 92%,rgba(232,201,138,.5),transparent 60%),linear-gradient(125deg,#fff9f1 0%,#fdeef3 42%,#fadce7 72%,#f6dec9 100%)!important}
-#top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(193,58,104,.16) 1.4px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
-#top::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;border-radius:50%;border:44px solid rgba(194,145,63,.18);pointer-events:none}
+/* Hero: cream-to-tan/caramel, elegant brown headline */
+#top{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% 8%,rgba(217,168,108,.45),transparent 60%),radial-gradient(560px 380px at 4% 92%,rgba(216,185,138,.45),transparent 60%),linear-gradient(125deg,#fffbf3 0%,#f6ead8 42%,#ebd9be 72%,#f3dfc4 100%)!important}
+#top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(138,85,39,.14) 1.4px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
+#top::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;border-radius:50%;border:44px solid rgba(169,135,79,.16);pointer-events:none}
 #top>*{position:relative;z-index:1}
-#top h1{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2.9rem,6.2vw,5.4rem)!important;line-height:1.04!important;font-weight:700;background:linear-gradient(95deg,#360e24 10%,#73294e 48%,#c13a68 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
-#top p{font-size:1.08rem;line-height:1.75}
-#top img{border-radius:2rem!important;border:3px solid rgba(255,255,255,.85);box-shadow:0 34px 64px -22px rgba(94,30,62,.55);transition:transform .5s ease}
+#top h1{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2.9rem,6.2vw,5.4rem)!important;line-height:1.04!important;font-weight:700;background:linear-gradient(95deg,#2e2015 10%,#543b27 48%,#8a5527 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
+#top p{font-size:1.08rem;line-height:1.75;color:#543b27}
+#top img{border-radius:2rem!important;border:3px solid rgba(255,251,243,.9);box-shadow:0 34px 64px -22px rgba(84,59,39,.5);transition:transform .5s ease}
 #top img:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.015)}
-#top a[href="#shop"]{background:linear-gradient(95deg,#4a1530,#a02a55 70%,#c13a68)!important;color:#fff9f1!important;border:1px solid rgba(232,201,138,.7);box-shadow:0 18px 34px -12px rgba(160,42,85,.65);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
-#top a[href="#shop"]:hover{transform:translateY(-3px);box-shadow:0 24px 40px -12px rgba(160,42,85,.75)}
-#top a[href*="wa.me"]{background:linear-gradient(95deg,#128c4b,#25d366)!important;color:#fff!important;border:none!important;box-shadow:0 18px 34px -12px rgba(18,140,75,.6);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.06em;transition:transform .25s}
+#top a[href="#shop"]{background:linear-gradient(95deg,#6f421e,#8a5527 70%,#a96f35)!important;color:#fffbf3!important;border:1px solid rgba(216,185,138,.7);box-shadow:0 18px 34px -12px rgba(111,66,30,.55);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
+#top a[href="#shop"]:hover{transform:translateY(-3px);box-shadow:0 24px 40px -12px rgba(111,66,30,.65)}
+#top a[href*="wa.me"]{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;color:#fff!important;border:none!important;box-shadow:0 18px 34px -12px rgba(74,99,70,.5);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.06em;transition:transform .25s}
 #top a[href*="wa.me"]:hover{transform:translateY(-3px)}
 #top li,#top [class*="rounded-full"]{backdrop-filter:blur(4px)}
 
 /* Trust strip under hero */
-main>div{border:none!important;background:linear-gradient(95deg,#360e24,#73294e 55%,#a02a55)!important;box-shadow:0 18px 36px -20px rgba(54,14,36,.8)}
-main>div,main>div *{color:#fdf0e4!important}
-main>div svg{color:#e8c98a!important}
+main>div{border:none!important;background:linear-gradient(95deg,#402d1e,#6b4e35 55%,#8a5527)!important;box-shadow:0 18px 36px -20px rgba(46,32,21,.7)}
+main>div,main>div *{color:#fffbf3!important}
+main>div svg{color:#e8c9a0!important}
 
-/* ---------- Section headings & backgrounds ---------- */
-main h2{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,3.1rem)!important;line-height:1.12;color:#4a1530!important;text-wrap:balance}
-main h2::after{content:"";display:block;width:92px;height:4px;margin-top:.7rem;border-radius:99px;background:linear-gradient(90deg,#c2913f,#e88ca9,#c13a68)}
-#occasions{background:linear-gradient(180deg,#fff9f1,#fdeef3)!important}
-main section:nth-of-type(3){background:radial-gradient(640px 340px at 95% 0%,rgba(232,201,138,.45),transparent 60%),linear-gradient(180deg,#fadce7,#fdeef3 70%,#fff9f1)!important;border-top:1px solid rgba(194,145,63,.35);border-bottom:1px solid rgba(194,145,63,.35)}
-#shop{background:radial-gradient(700px 380px at 0% 0%,rgba(232,140,169,.35),transparent 60%),linear-gradient(180deg,#fff9f1,#fdf0e4 60%,#fdeef3)!important}
-#about{background:radial-gradient(620px 360px at 90% 10%,rgba(232,201,138,.4),transparent 60%),linear-gradient(125deg,#fdeef3,#fadce7 55%,#f6dec9)!important}
-#about img{border-radius:2rem!important;border:3px solid rgba(255,255,255,.85);box-shadow:0 30px 56px -22px rgba(94,30,62,.5)}
+/* Section headings and alternating cream/sand/tan backgrounds */
+main h2{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,3.1rem)!important;line-height:1.12;color:#402d1e!important;text-wrap:balance}
+main h2::after{content:"";display:block;width:92px;height:4px;margin-top:.7rem;border-radius:99px;background:linear-gradient(90deg,#a9874f,#c68b4e,#8a5527)}
+#occasions{background:linear-gradient(180deg,#fffbf3,#f6ead8)!important}
+#occasions h2::after{margin-inline:auto}
+main section:nth-of-type(3){background:radial-gradient(640px 340px at 95% 0%,rgba(216,185,138,.4),transparent 60%),linear-gradient(180deg,#f1e0c8,#f6ead8 70%,#fffbf3)!important;border-top:1px solid rgba(169,135,79,.3);border-bottom:1px solid rgba(169,135,79,.3)}
+#shop{background:radial-gradient(700px 380px at 0% 0%,rgba(217,168,108,.3),transparent 60%),linear-gradient(180deg,#fffbf3,#f6ead8 60%,#f1e0c8)!important}
+main section:nth-of-type(5){background:linear-gradient(180deg,#f6ead8,#ebd9be 70%,#fffbf3)!important}
+#about{background:radial-gradient(620px 360px at 90% 10%,rgba(216,185,138,.4),transparent 60%),linear-gradient(125deg,#f6ead8,#ebd9be 55%,#f3dfc4)!important}
+#about img{border-radius:2rem!important;border:3px solid rgba(255,251,243,.9);box-shadow:0 30px 56px -22px rgba(84,59,39,.45)}
 
-/* ---------- Shop by Occasion: colourful gradient tiles ---------- */
-#occasions button{border:none!important;border-radius:1.6rem!important;padding:1.7rem 1.2rem!important;box-shadow:0 20px 38px -18px rgba(74,21,48,.55);transition:transform .3s ease,box-shadow .3s ease;text-align:left}
-#occasions button:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 48px -18px rgba(74,21,48,.65)}
-#occasions button,#occasions button *{color:#fff!important}
-#occasions button svg{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.55rem;width:3rem;height:3rem}
-#occasions .grid>*:nth-child(1) button,#occasions button:nth-of-type(1){background:linear-gradient(135deg,#a02a55,#e88ca9)!important}
-#occasions .grid>*:nth-child(2) button{background:linear-gradient(135deg,#4a1530,#8a3b5e)!important}
-#occasions .grid>*:nth-child(3) button{background:linear-gradient(135deg,#a8782c,#e8c98a)!important}
-#occasions .grid>*:nth-child(4) button{background:linear-gradient(135deg,#73294e,#c13a68)!important}
-#occasions .grid>*:nth-child(5) button{background:linear-gradient(135deg,#8a3b5e,#d95d87)!important}
-#occasions .grid>*:nth-child(6) button{background:linear-gradient(135deg,#360e24,#a8782c)!important}
+/* Shop by Occasion: leather-shade tiles */
+#occasions button{border:none!important;border-radius:1.6rem!important;padding:1.7rem 1.2rem!important;box-shadow:0 20px 38px -18px rgba(64,45,30,.5);transition:transform .3s ease,box-shadow .3s ease;text-align:left}
+#occasions button:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 48px -18px rgba(64,45,30,.6)}
+#occasions button,#occasions button *{color:#fffbf3!important}
+#occasions button svg{background:rgba(255,251,243,.2);border:1px solid rgba(255,251,243,.45);border-radius:999px;padding:.55rem;width:3rem;height:3rem}
+#occasions .grid>*:nth-child(1) button,#occasions button:nth-of-type(1){background:linear-gradient(135deg,#c99a63,#a97a45)!important}
+#occasions .grid>*:nth-child(2) button,#occasions button:nth-of-type(2){background:linear-gradient(135deg,#9a6535,#7a4e26)!important}
+#occasions .grid>*:nth-child(3) button,#occasions button:nth-of-type(3){background:linear-gradient(135deg,#b98a56,#8f683c)!important}
+#occasions .grid>*:nth-child(4) button,#occasions button:nth-of-type(4){background:linear-gradient(135deg,#5d3f27,#402d1e)!important}
+#occasions .grid>*:nth-child(5) button,#occasions button:nth-of-type(5){background:linear-gradient(135deg,#c68b4e,#9a6535)!important}
+#occasions .grid>*:nth-child(6) button,#occasions button:nth-of-type(6){background:linear-gradient(135deg,#402d1e,#85664a)!important}
 
-/* ---------- Product cards ---------- */
-article{background:linear-gradient(180deg,#ffffff,#fff6ee);border:1px solid rgba(232,201,138,.65);border-radius:1.6rem;padding:.65rem .65rem 1.1rem;box-shadow:0 16px 36px -18px rgba(94,30,62,.4);transition:transform .35s ease,box-shadow .35s ease}
-article:hover{transform:translateY(-8px);box-shadow:0 30px 52px -20px rgba(94,30,62,.55)}
-article>div:first-child{border-radius:1.2rem!important;box-shadow:none!important}
+/* Product cards: warm white, tan border, soft brown shadow */
+article{background:linear-gradient(180deg,#fffdf8,#fff6e8);border:1px solid rgba(222,194,158,.8);border-radius:1.6rem;padding:.65rem .65rem 1.1rem;box-shadow:0 16px 36px -18px rgba(84,59,39,.35);transition:transform .35s ease,box-shadow .35s ease}
+article:hover{transform:translateY(-8px);box-shadow:0 30px 52px -20px rgba(84,59,39,.5)}
+article>div:first-child{border-radius:1.2rem!important;box-shadow:none!important;background:#f6ead8}
 article img{transition:transform .7s ease}
 article:hover img{transform:scale(1.08)}
-article h3{font-family:"Playfair Display",Georgia,serif;font-size:1.12rem;color:#4a1530!important}
+article h3{font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.3;color:#402d1e!important}
+article .text-taupe-900{color:#2e2015!important}
+article span.bg-taupe-900{background:#8a5527!important;color:#fffbf3!important}
+article span.bg-blush-500{background:#b07a3f!important;color:#fffbf3!important}
+article span.bg-blush-100{background:#f3dfc4!important;color:#8a5527!important}
+article span.bg-white\/90{background:rgba(255,246,232,.92)!important;color:#6b4e35!important}
 
-/* ---------- Filters, search, inputs, buttons ---------- */
-#shop input,#shop select{background:#fff!important;border:1.5px solid rgba(194,145,63,.55)!important;border-radius:999px!important;box-shadow:0 10px 24px -14px rgba(94,30,62,.45);color:#360e24!important}
-#shop input:focus,#shop select:focus{outline:2px solid rgba(193,58,104,.45);border-color:#c13a68!important}
+/* Buttons, filters, inputs */
+main a.bg-taupe-900,main button.bg-taupe-900{background:linear-gradient(95deg,#6f421e,#8a5527)!important;color:#fffbf3!important}
+main a.bg-sage-500,main button.bg-sage-500,main a.bg-sage-600{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;color:#fff!important}
+#shop input,#shop select{background:#fffdf8!important;border:1.5px solid rgba(169,135,79,.55)!important;border-radius:999px!important;box-shadow:0 10px 24px -14px rgba(84,59,39,.4);color:#402d1e!important}
+#shop input:focus,#shop select:focus{outline:2px solid rgba(138,85,39,.4);border-color:#8a5527!important}
 main button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 main button:hover{transform:translateY(-1px)}
 
-/* ---------- Footer: deep plum, gold and cream ---------- */
-footer{background:radial-gradient(640px 320px at 90% 0%,rgba(193,58,104,.5),transparent 60%),linear-gradient(160deg,#2b0a1c,#4a1530 55%,#360e24)!important;border-top:3px solid rgba(217,174,95,.75)}
+/* Footer: chocolate leather, cream/tan text, muted bronze headings */
+footer{background:radial-gradient(640px 320px at 90% 0%,rgba(198,139,78,.35),transparent 60%),linear-gradient(160deg,#2e2015,#402d1e 55%,#3a2818)!important;border-top:3px solid rgba(194,160,107,.7);color:#f0e2d0}
 footer h2::after{display:none}
-footer h3,footer h4{color:#e8c98a!important;font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em}
-footer a:hover{color:#e8c98a!important}
+footer h3,footer h4{color:#d8b98a!important;font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em}
+footer a{color:#ebd9be}
+footer a:hover{color:#e8c9a0!important}
 
-/* Floating WhatsApp */
-a[href*="wa.me"][class*="fixed"]{box-shadow:0 18px 36px -10px rgba(18,140,75,.75)!important;border:2px solid rgba(255,255,255,.85)}
+/* Floating WhatsApp, muted green */
+a[href*="wa.me"][class*="fixed"]{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;box-shadow:0 18px 36px -10px rgba(74,99,70,.65)!important;border:2px solid rgba(255,251,243,.85)}
 
 @media (max-width:640px){#top h1{font-size:2.75rem!important}header a[href="#top"]{font-size:1.3rem!important}main h2{font-size:2rem!important}article{padding:.5rem .5rem .9rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* Header/trust-bar and tile corrections */
-header>div:first-child{background:transparent!important}
-header>div:first-child,header>div:first-child *{color:#fdf0e4!important}
-header button[aria-pressed="true"]{background:linear-gradient(95deg,#d9ae5f,#e8c98a)!important;color:#360e24!important;font-weight:700}
-header+div{background:linear-gradient(90deg,#a8782c,#e8c98a 35%,#d9ae5f 65%,#a8782c)!important;border:none!important}
-header+div,header+div *{color:#360e24!important;font-weight:600;letter-spacing:.03em}
-#occasions h2::after{margin-inline:auto}
-#occasions button:nth-of-type(1){background:linear-gradient(135deg,#a02a55,#e88ca9)!important}
-#occasions button:nth-of-type(2){background:linear-gradient(135deg,#4a1530,#8a3b5e)!important}
-#occasions button:nth-of-type(3){background:linear-gradient(135deg,#a8782c,#d9ae5f)!important}
-#occasions button:nth-of-type(4){background:linear-gradient(135deg,#73294e,#c13a68)!important}
-#occasions button:nth-of-type(5){background:linear-gradient(135deg,#8a3b5e,#d95d87)!important}
-#occasions button:nth-of-type(6){background:linear-gradient(135deg,#360e24,#a8782c)!important}
-article h3{font-size:1.02rem;line-height:1.3}
