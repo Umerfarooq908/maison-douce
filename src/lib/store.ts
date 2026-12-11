@@ -152,7 +152,7 @@ export function whatsappLink(items: CartItem[], total: number, currency: Currenc
     (i) => `• ${i.product.name} × ${i.quantity} — ${formatMoney(priceValue(i.product, currency) * i.quantity, currency)}`
   );
   const msg = [
-    'Assalam-o-Alaikum! I would like to order from Maison Douce:',
+    'Assalam-o-Alaikum! I would like to order from YSM:',
     '',
     ...lines,
     '',
