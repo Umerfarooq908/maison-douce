@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Maison Douce - soft leather theme: warm cream, sand, tan, caramel, cognac and chocolate brown, muted bronze accent */
+/* YSM - soft leather theme: warm cream, sand, tan, caramel, cognac and chocolate brown, muted bronze accent */
 :root{--chocolate:#2e2015;--brown:#402d1e;--cognac:#8a5527;--caramel:#c68b4e;--tan:#d9a86c;--sand:#ebd9be;--cream:#fffbf3;--bronze:#a9874f}
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#fffbf3 0%,#f6ead8 55%,#f1e0c8 100%);color:#402d1e;font-family:Jost,system-ui,sans-serif}
