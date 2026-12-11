@@ -26,6 +26,9 @@ export const WHATSAPP_DISPLAY = '0340 2320338';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const hasSupabase = Boolean(supabaseUrl && supabaseAnonKey);
+// Placeholder values keep the app from crashing when env vars are not set
+// (e.g. a static GitHub Pages build without secrets). In that case
+// fetchProducts returns the built-in catalogue below instead of querying.
 export const supabase = createClient(
   supabaseUrl || 'https://placeholder.supabase.co',
   supabaseAnonKey || 'placeholder-anon-key'
@@ -49,15 +52,18 @@ export interface Occasion {
 }
 
 export const occasions: Occasion[] = [
-  { id: 'everyday', label: 'Everyday & Office', filterCategories: ['organizers', 'straps'], comingSoon: false, blurb: 'Practical pieces that keep your daily bag neat, comfy and ready for work.' },
-  { id: 'gifting', label: 'Gifting & Cute', filterCategories: ['charms', 'keychains'], comingSoon: false, blurb: 'Sweet little charms and keychains that make a lovely gift for someone you love.' },
-  { id: 'travel', label: 'Travel & Makeup', filterCategories: ['pouches', 'organizers'], comingSoon: false, blurb: 'Pouches and organizers that keep makeup and essentials tidy on the go.' },
-  { id: 'wedding', label: 'Wedding & Party', filterCategories: [], comingSoon: true, blurb: 'Elegant clutches and party pieces for shaadi season and special nights out.' },
-  { id: 'university', label: 'University', filterCategories: [], comingSoon: true, blurb: 'Roomy, durable everyday bags made for campus life, books and laptops.' },
+  { id: 'everyday', label: 'Everyday & Office', filterCategories: ['organizers', 'keychains'], comingSoon: false, blurb: 'Neat, practical pieces for the daily commute.' },
+  { id: 'wedding', label: 'Wedding & Party', filterCategories: ['straps', 'charms'], comingSoon: false, blurb: 'A little sparkle for the big day.' },
+  { id: 'travel', label: 'Travel', filterCategories: ['pouches', 'organizers'], comingSoon: false, blurb: 'Everything in its place, wherever you go.' },
+  { id: 'gifting', label: 'Gifting', filterCategories: ['charms', 'pouches'], comingSoon: false, blurb: 'Sweet little things they will actually use.' },
+  { id: 'university', label: 'University', filterCategories: [], comingSoon: true, blurb: 'Backpacks, laptop sleeves and campus essentials.' },
+  { id: 'luxury', label: 'Luxury Collection', filterCategories: [], comingSoon: true, blurb: 'Premium leather pieces, limited runs.' },
 ];
 
 const img = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`;
 
+// Built-in catalogue: the same 12 products, USD and PKR prices as the
+// Supabase seed, used when Supabase env vars are missing or unreachable.
 export const FALLBACK_PRODUCTS: Product[] = [
   { id: 'fallback-1', name: 'Golden Bell Charm', category: 'charms', price: 24, description: 'A pair of golden bells on a leather cord that jingle softly as you walk.', image_url: img(36385199), badge: 'Bestseller', details: 'A pair of tiny golden bells on a soft leather cord. Clips onto any bag handle in seconds and jingles gently as you walk.', pkr_price: 1299, pkr_was_price: 1999 },
   { id: 'fallback-2', name: 'Lemon Drop Charm', category: 'charms', price: 22, description: 'A bright little lemon slice charm for a splash of sunshine on your tote.', image_url: img(19354612), badge: null, details: 'A cheerful lemon-slice charm with a gold-tone clip. Adds a bright pop of colour to totes, backpacks and clutches.', pkr_price: 1299, pkr_was_price: 1999 },
@@ -73,66 +79,86 @@ export const FALLBACK_PRODUCTS: Product[] = [
   { id: 'fallback-12', name: 'Marble Cosmetics Case', category: 'pouches', price: 30, description: 'A structured cosmetics case with a marble print and gold zip.', image_url: img(4938502), badge: 'New', details: 'A structured cosmetics case with a marble print and gold zip. Keeps bottles upright and protected in your bag.', pkr_price: 1699, pkr_was_price: 2499 },
 ];
 
-export function formatPrice(price: number): string {
-  return `$${price.toFixed(2)}`;
+export function formatPrice(p: Product, currency: Currency): string {
+  if (currency === 'PKR' && p.pkr_price != null) {
+    return `Rs ${p.pkr_price.toLocaleString('en-PK')}`;
+  }
+  return `$${Number(p.price).toFixed(2)}`;
 }
 
-export function formatPKR(amount: number): string {
-  return `Rs ${Math.round(amount).toLocaleString('en-PK')}`;
-}
-
-export function displayPrice(product: Product, currency: Currency): string {
-  if (currency === 'PKR' && product.pkr_price != null) return formatPKR(product.pkr_price);
-  return formatPrice(product.price);
-}
-
-export function wasPrice(product: Product, currency: Currency): string | null {
-  if (currency === 'PKR' && product.pkr_was_price != null) return formatPKR(product.pkr_was_price);
-  return null;
-}
-
-export function discountPercent(product: Product): number | null {
-  if (product.pkr_price != null && product.pkr_was_price != null && product.pkr_was_price > product.pkr_price) {
-    return Math.round((1 - product.pkr_price / product.pkr_was_price) * 100);
+export function formatWasPrice(p: Product, currency: Currency): string | null {
+  if (currency === 'PKR' && p.pkr_was_price != null) {
+    return `Rs ${p.pkr_was_price.toLocaleString('en-PK')}`;
   }
   return null;
 }
 
+export function discountPercent(p: Product): number | null {
+  if (p.pkr_price == null || p.pkr_was_price == null || p.pkr_was_price <= p.pkr_price) {
+    return null;
+  }
+  return Math.round((1 - p.pkr_price / p.pkr_was_price) * 100);
+}
+
+export function priceValue(p: Product, currency: Currency): number {
+  if (currency === 'PKR' && p.pkr_price != null) return p.pkr_price;
+  return Number(p.price);
+}
+
+export function formatMoney(amount: number, currency: Currency): string {
+  if (currency === 'PKR') return `Rs ${amount.toLocaleString('en-PK')}`;
+  return `$${amount.toFixed(2)}`;
+}
+
 export async function fetchProducts(): Promise<Product[]> {
   if (!hasSupabase) return FALLBACK_PRODUCTS;
-  const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: true });
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: true });
   if (error || !data || data.length === 0) return FALLBACK_PRODUCTS;
   return data as Product[];
 }
 
-export interface OrderInput {
-  customer_name: string;
-  customer_email: string;
-  customer_phone: string;
+export async function placeOrder(input: {
+  customerName: string;
+  email: string;
   address: string;
-  city: string;
-  postal_code: string;
-  country: string;
-  items: { product_id: string; name: string; price: number; quantity: number }[];
+  items: CartItem[];
   total: number;
-  currency: Currency;
-  payment_method: 'cod' | 'card';
-}
-
-export async function placeOrder(order: OrderInput): Promise<void> {
-  if (!hasSupabase) throw new Error('Online ordering is not configured yet. Please order on WhatsApp.');
+  paymentMethod: string;
+}): Promise<void> {
+  if (!hasSupabase) {
+    throw new Error('Online ordering is not configured yet. Please order on WhatsApp.');
+  }
   const { error } = await supabase.from('orders').insert({
-    customer_name: order.customer_name,
-    customer_email: order.customer_email,
-    customer_phone: order.customer_phone,
-    address: order.address,
-    city: order.city,
-    postal_code: order.postal_code,
-    country: order.country,
-    items: order.items,
-    total: order.total,
-    currency: order.currency,
-    payment_method: order.payment_method,
+    customer_name: input.customerName,
+    customer_email: input.email,
+    address: input.address,
+    items: input.items.map((i) => ({
+      id: i.product.id,
+      name: i.product.name,
+      price: i.product.price,
+      quantity: i.quantity,
+    })),
+    total: input.total,
+    payment_method: input.paymentMethod,
   });
   if (error) throw error;
+}
+
+export function whatsappLink(items: CartItem[], total: number, currency: Currency): string {
+  const lines = items.map(
+    (i) => `• ${i.product.name} × ${i.quantity} — ${formatMoney(priceValue(i.product, currency) * i.quantity, currency)}`
+  );
+  const msg = [
+    'Assalam-o-Alaikum! I would like to order from Maison Douce:',
+    '',
+    ...lines,
+    '',
+    `Total: ${formatMoney(total, currency)} (Cash on Delivery)`,
+    '',
+    'My name and address:',
+  ].join('\n');
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
