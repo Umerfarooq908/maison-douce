@@ -2,10 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+/* Maison Douce — rich, warm, premium theme: deep plum, rose and soft gold on warm ivory */
+:root{--plum:#360e24;--plum2:#5e1e3e;--rose:#c13a68;--rose2:#e88ca9;--gold:#c2913f;--gold2:#e8c98a;--ivory:#fff9f1}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#fff9f1 0%,#fdeef3 55%,#fdf0e4 100%);color:#360e24;font-family:Jost,system-ui,sans-serif}
+::selection{background:#c13a68;color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#fdeef3}::-webkit-scrollbar-thumb{background:linear-gradient(#8a3b5e,#c13a68);border-radius:99px}
 
-body {
-  -webkit-font-smoothing: antialiased;
-}
+/* ---------- Header: deep plum, gold trust bar, glass shadow ---------- */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#2b0a1c 0%,#4a1530 45%,#73294e 100%)!important;border-bottom:2px solid rgba(217,174,95,.65)!important;box-shadow:0 14px 34px -14px rgba(43,10,28,.65);backdrop-filter:blur(10px)}
+header>div:first-child{background:linear-gradient(90deg,#a8782c,#e8c98a 35%,#d9ae5f 65%,#a8782c)!important;border:none!important}
+header>div:first-child,header>div:first-child *{color:#360e24!important;font-weight:600;letter-spacing:.04em}
+header a,header button,header span,header svg{color:#fdf0e4!important}
+header a:hover,header button:hover{color:#e8c98a!important}
+header a[href="#top"]{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:1.65rem!important;letter-spacing:.06em;background:linear-gradient(90deg,#fff9f1,#e8c98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header nav a{position:relative;padding:.35rem .1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+header nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#e8c98a,#e88ca9);transition:width .3s}
+header nav a:hover::after{width:100%}
+header input{background:rgba(255,249,241,.12)!important;border:1px solid rgba(232,201,138,.55)!important;color:#fff9f1!important;border-radius:999px!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.25)}
+header input::placeholder{color:rgba(253,240,228,.75)!important}
+header button{border-radius:999px}
+header nav[aria-label="Mobile"]{background:linear-gradient(180deg,#4a1530,#360e24)!important;border-top:1px solid rgba(232,201,138,.4)}
+
+/* ---------- Hero: gradient, pattern, big serif, strong CTAs ---------- */
+#top{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% 8%,rgba(232,140,169,.55),transparent 60%),radial-gradient(560px 380px at 4% 92%,rgba(232,201,138,.5),transparent 60%),linear-gradient(125deg,#fff9f1 0%,#fdeef3 42%,#fadce7 72%,#f6dec9 100%)!important}
+#top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(193,58,104,.16) 1.4px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
+#top::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;border-radius:50%;border:44px solid rgba(194,145,63,.18);pointer-events:none}
+#top>*{position:relative;z-index:1}
+#top h1{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2.9rem,6.2vw,5.4rem)!important;line-height:1.04!important;font-weight:700;background:linear-gradient(95deg,#360e24 10%,#73294e 48%,#c13a68 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
+#top p{font-size:1.08rem;line-height:1.75}
+#top img{border-radius:2rem!important;border:3px solid rgba(255,255,255,.85);box-shadow:0 34px 64px -22px rgba(94,30,62,.55);transition:transform .5s ease}
+#top img:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.015)}
+#top a[href="#shop"]{background:linear-gradient(95deg,#4a1530,#a02a55 70%,#c13a68)!important;color:#fff9f1!important;border:1px solid rgba(232,201,138,.7);box-shadow:0 18px 34px -12px rgba(160,42,85,.65);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
+#top a[href="#shop"]:hover{transform:translateY(-3px);box-shadow:0 24px 40px -12px rgba(160,42,85,.75)}
+#top a[href*="wa.me"]{background:linear-gradient(95deg,#128c4b,#25d366)!important;color:#fff!important;border:none!important;box-shadow:0 18px 34px -12px rgba(18,140,75,.6);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.06em;transition:transform .25s}
+#top a[href*="wa.me"]:hover{transform:translateY(-3px)}
+#top li,#top [class*="rounded-full"]{backdrop-filter:blur(4px)}
+
+/* Trust strip under hero */
+main>div{border:none!important;background:linear-gradient(95deg,#360e24,#73294e 55%,#a02a55)!important;box-shadow:0 18px 36px -20px rgba(54,14,36,.8)}
+main>div,main>div *{color:#fdf0e4!important}
+main>div svg{color:#e8c98a!important}
+
+/* ---------- Section headings & backgrounds ---------- */
+main h2{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,3.1rem)!important;line-height:1.12;color:#4a1530!important;text-wrap:balance}
+main h2::after{content:"";display:block;width:92px;height:4px;margin-top:.7rem;border-radius:99px;background:linear-gradient(90deg,#c2913f,#e88ca9,#c13a68)}
+#occasions{background:linear-gradient(180deg,#fff9f1,#fdeef3)!important}
+main section:nth-of-type(3){background:radial-gradient(640px 340px at 95% 0%,rgba(232,201,138,.45),transparent 60%),linear-gradient(180deg,#fadce7,#fdeef3 70%,#fff9f1)!important;border-top:1px solid rgba(194,145,63,.35);border-bottom:1px solid rgba(194,145,63,.35)}
+#shop{background:radial-gradient(700px 380px at 0% 0%,rgba(232,140,169,.35),transparent 60%),linear-gradient(180deg,#fff9f1,#fdf0e4 60%,#fdeef3)!important}
+#about{background:radial-gradient(620px 360px at 90% 10%,rgba(232,201,138,.4),transparent 60%),linear-gradient(125deg,#fdeef3,#fadce7 55%,#f6dec9)!important}
+#about img{border-radius:2rem!important;border:3px solid rgba(255,255,255,.85);box-shadow:0 30px 56px -22px rgba(94,30,62,.5)}
+
+/* ---------- Shop by Occasion: colourful gradient tiles ---------- */
+#occasions button{border:none!important;border-radius:1.6rem!important;padding:1.7rem 1.2rem!important;box-shadow:0 20px 38px -18px rgba(74,21,48,.55);transition:transform .3s ease,box-shadow .3s ease;text-align:left}
+#occasions button:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 48px -18px rgba(74,21,48,.65)}
+#occasions button,#occasions button *{color:#fff!important}
+#occasions button svg{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.55rem;width:3rem;height:3rem}
+#occasions .grid>*:nth-child(1) button,#occasions button:nth-of-type(1){background:linear-gradient(135deg,#a02a55,#e88ca9)!important}
+#occasions .grid>*:nth-child(2) button{background:linear-gradient(135deg,#4a1530,#8a3b5e)!important}
+#occasions .grid>*:nth-child(3) button{background:linear-gradient(135deg,#a8782c,#e8c98a)!important}
+#occasions .grid>*:nth-child(4) button{background:linear-gradient(135deg,#73294e,#c13a68)!important}
+#occasions .grid>*:nth-child(5) button{background:linear-gradient(135deg,#8a3b5e,#d95d87)!important}
+#occasions .grid>*:nth-child(6) button{background:linear-gradient(135deg,#360e24,#a8782c)!important}
+
+/* ---------- Product cards ---------- */
+article{background:linear-gradient(180deg,#ffffff,#fff6ee);border:1px solid rgba(232,201,138,.65);border-radius:1.6rem;padding:.65rem .65rem 1.1rem;box-shadow:0 16px 36px -18px rgba(94,30,62,.4);transition:transform .35s ease,box-shadow .35s ease}
+article:hover{transform:translateY(-8px);box-shadow:0 30px 52px -20px rgba(94,30,62,.55)}
+article>div:first-child{border-radius:1.2rem!important;box-shadow:none!important}
+article img{transition:transform .7s ease}
+article:hover img{transform:scale(1.08)}
+article h3{font-family:"Playfair Display",Georgia,serif;font-size:1.12rem;color:#4a1530!important}
+
+/* ---------- Filters, search, inputs, buttons ---------- */
+#shop input,#shop select{background:#fff!important;border:1.5px solid rgba(194,145,63,.55)!important;border-radius:999px!important;box-shadow:0 10px 24px -14px rgba(94,30,62,.45);color:#360e24!important}
+#shop input:focus,#shop select:focus{outline:2px solid rgba(193,58,104,.45);border-color:#c13a68!important}
+main button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+main button:hover{transform:translateY(-1px)}
+
+/* ---------- Footer: deep plum, gold and cream ---------- */
+footer{background:radial-gradient(640px 320px at 90% 0%,rgba(193,58,104,.5),transparent 60%),linear-gradient(160deg,#2b0a1c,#4a1530 55%,#360e24)!important;border-top:3px solid rgba(217,174,95,.75)}
+footer h2::after{display:none}
+footer h3,footer h4{color:#e8c98a!important;font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em}
+footer a:hover{color:#e8c98a!important}
+
+/* Floating WhatsApp */
+a[href*="wa.me"][class*="fixed"]{box-shadow:0 18px 36px -10px rgba(18,140,75,.75)!important;border:2px solid rgba(255,255,255,.85)}
+
+@media (max-width:640px){#top h1{font-size:2.75rem!important}header a[href="#top"]{font-size:1.3rem!important}main h2{font-size:2rem!important}article{padding:.5rem .5rem .9rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
