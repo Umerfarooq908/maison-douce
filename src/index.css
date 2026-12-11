@@ -123,6 +123,8 @@ a[href*="wa.me"][class*="fixed"]{background:linear-gradient(95deg,#4a6346,#6e8b6
 #top a[href="#shop"]{background:#fff!important;color:#402d1e!important;border-color:#fff!important}
 #top a[href="#shop"]:hover{background:#f6ead8!important}
 #top a[href*="wa.me"]{border:1px solid rgba(255,255,255,.4)!important}
-#top>div>div:last-child>div{position:absolute;right:1.5rem;left:auto;bottom:1.5rem;z-index:4;background:rgba(255,255,255,.94)!important;color:#402d1e!important;box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
 @media (max-width:1023px){#top{min-height:640px}#top img{width:100%;object-position:64% 22%;-webkit-mask-image:none;mask-image:none}#top::after{background:linear-gradient(180deg,rgba(28,16,7,.86) 0%,rgba(40,25,13,.74) 52%,rgba(40,25,13,.5) 100%)}}
-@media (max-width:640px){#top>div>div:last-child>div{display:none}}
+#top>div>div:last-child{overflow:visible;box-shadow:none;border-radius:0}
+#top>div>div:last-child>div{display:none}
+
+
