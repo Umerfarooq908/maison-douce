@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- **Maison Douce** — e-commerce storefront for purse accessories: bag charms, keychains, purse organizers, straps, and small pouches.
+- **YSM** — e-commerce storefront for purse accessories: bag charms, keychains, purse organizers, straps, and small pouches.
 - Target shopper browsing casually on phones; values simplicity (clear prices, easy categories, simple checkout).
 - Fixed catalog: 12 products across 5 categories with exact names/prices set by the user — do not add, delete, rename, or reprice products; no fake reviews.
 - Pakistan-first store with global customers served secondarily: real PKR pricing as default, COD, WhatsApp ordering.
@@ -10,7 +10,7 @@
 ## Brand personality & voice
 
 - Boutique, welcoming, gently feminine — "soft and elegant," premium feel (Anthropologie / Baggu / Coach); clean, real, finished, not cartoon/template.
-- Store name: Maison Douce (must not be renamed).
+- Store name: YSM (must not be renamed).
 - Competitor inspiration (style only, no copying): Enshee (clean cards, COD, 7-day exchange), WestStyle (price-first PKR cards, free-delivery message), Stylo/Borjan (clear everyday/college/office categories), Insignia (occasion-ready presentation), Jafferjees (premium look without high prices), Limelight/edenrobe (bags for Pakistani clothing, Eid/wedding occasions).
 
 ## Visual design & UX direction
