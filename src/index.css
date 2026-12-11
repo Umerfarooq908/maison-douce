@@ -2,129 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/* YSM - soft leather theme: warm cream, sand, tan, caramel, cognac and chocolate brown, muted bronze accent */
-:root{--chocolate:#2e2015;--brown:#402d1e;--cognac:#8a5527;--caramel:#c68b4e;--tan:#d9a86c;--sand:#ebd9be;--cream:#fffbf3;--bronze:#a9874f}
+/* YSM - light, clean, realistic big-brand design.
+   White and ivory surfaces, light sand tints, tan/caramel and
+   cognac/bronze as small accents, dark chocolate only for text
+   and primary buttons. No dark panels, no gradients over photos. */
+:root{--ink:#2e2118;--brown:#4a3423;--muted:#75604e;--cognac:#9a5b2e;--bronze:#a8743a;--sand:#f5eee3;--ivory:#faf7f2;--line:#ece0cf}
 html{scroll-behavior:smooth}
-body{-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#fffbf3 0%,#f6ead8 55%,#f1e0c8 100%);color:#402d1e;font-family:Jost,system-ui,sans-serif}
-::selection{background:#c68b4e;color:#fffbf3}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#f6ead8}::-webkit-scrollbar-thumb{background:linear-gradient(#a96f35,#c68b4e);border-radius:99px}
+body{-webkit-font-smoothing:antialiased;background:#ffffff;color:var(--ink);font-family:Jost,system-ui,sans-serif}
+::selection{background:#ead9c2;color:var(--ink)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#faf7f2}::-webkit-scrollbar-thumb{background:#d9c6ab;border-radius:99px}
+:focus-visible{outline:2px solid var(--cognac);outline-offset:2px}
 
-/* Header: rich chocolate/cognac leather, cream text, tan trust bar */
-header{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#3a2818 0%,#4a3220 45%,#5d3f27 100%)!important;border-bottom:2px solid rgba(194,160,107,.65)!important;box-shadow:0 14px 34px -14px rgba(46,32,21,.55);backdrop-filter:blur(10px)}
-header>div:first-child{background:transparent!important}
-header>div:first-child,header>div:first-child *{color:#fffbf3!important;font-weight:600;letter-spacing:.04em}
-header+div{background:linear-gradient(90deg,#e2c9a4,#f0dfc2 35%,#ebd9be 65%,#e2c9a4)!important;border:none!important}
-header+div,header+div *{color:#402d1e!important;font-weight:600;letter-spacing:.03em}
-header a,header button,header span,header svg{color:#fffbf3!important}
-header a:hover,header button:hover{color:#e8c9a0!important}
-header a[href="#top"]{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:1.65rem!important;letter-spacing:.06em;background:linear-gradient(90deg,#fffbf3,#d8b98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-header nav a{position:relative;padding:.35rem .1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
-header nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#d8b98a,#c68b4e);transition:width .3s}
-header nav a:hover::after{width:100%}
-header input{background:rgba(255,251,243,.12)!important;border:1px solid rgba(216,185,138,.55)!important;color:#fffbf3!important;border-radius:999px!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.25)}
-header input::placeholder{color:rgba(240,226,208,.75)!important}
-header button{border-radius:999px}
-header button[aria-pressed="true"]{background:linear-gradient(95deg,#d9a86c,#e8c9a0)!important;color:#2e2015!important;font-weight:700}
-header nav[aria-label="Mobile"]{background:linear-gradient(180deg,#4a3220,#2e2015)!important;border-top:1px solid rgba(216,185,138,.4)}
+/* Palette remap: former blush/plum tones become tan and cognac */
+.text-blush-700{color:#7c4a24!important}.text-blush-600,.text-blush-500{color:var(--cognac)!important}
+.bg-blush-600,.bg-blush-500{background-color:var(--cognac)!important}
+.hover\:bg-blush-600:hover,.hover\:bg-blush-500:hover{background-color:#7f4a24!important}
+.hover\:text-blush-600:hover{color:var(--cognac)!important}
+.bg-blush-100{background-color:#f4e8d8!important}.bg-blush-50{background-color:#faf3e9!important}
+.border-blush-200{border-color:#ead9c2!important}.hover\:border-blush-300:hover{border-color:#d9c6ab!important}
+.focus\:ring-blush-200:focus{--tw-ring-color:#e3cdaa!important}
+.text-gold-600{color:#96682c!important}.bg-gold-100{background-color:#f7ecd4!important}.bg-gold-500{background-color:var(--bronze)!important}
+.text-sage-700{color:#4f6b4c!important}.bg-sage-100{background-color:#eef0e6!important}
+.bg-sage-600{background-color:#5c7a57!important}.hover\:bg-sage-700:hover{background-color:#4c6848!important}
+.border-sage-200{border-color:#d8dfca!important}
 
-/* Hero: cream-to-tan/caramel, elegant brown headline */
-#top{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% 8%,rgba(217,168,108,.45),transparent 60%),radial-gradient(560px 380px at 4% 92%,rgba(216,185,138,.45),transparent 60%),linear-gradient(125deg,#fffbf3 0%,#f6ead8 42%,#ebd9be 72%,#f3dfc4 100%)!important}
-#top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(138,85,39,.14) 1.4px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
-#top::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;border-radius:50%;border:44px solid rgba(169,135,79,.16);pointer-events:none}
-#top>*{position:relative;z-index:1}
-#top h1{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2.9rem,6.2vw,5.4rem)!important;line-height:1.04!important;font-weight:700;background:linear-gradient(95deg,#2e2015 10%,#543b27 48%,#8a5527 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
-#top p{font-size:1.08rem;line-height:1.75;color:#543b27}
-#top img{border-radius:2rem!important;border:3px solid rgba(255,251,243,.9);box-shadow:0 34px 64px -22px rgba(84,59,39,.5);transition:transform .5s ease}
-#top img:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.015)}
-#top a[href="#shop"]{background:linear-gradient(95deg,#6f421e,#8a5527 70%,#a96f35)!important;color:#fffbf3!important;border:1px solid rgba(216,185,138,.7);box-shadow:0 18px 34px -12px rgba(111,66,30,.55);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
-#top a[href="#shop"]:hover{transform:translateY(-3px);box-shadow:0 24px 40px -12px rgba(111,66,30,.65)}
-#top a[href*="wa.me"]{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;color:#fff!important;border:none!important;box-shadow:0 18px 34px -12px rgba(74,99,70,.5);padding:1rem 2.1rem!important;font-weight:600;letter-spacing:.06em;transition:transform .25s}
-#top a[href*="wa.me"]:hover{transform:translateY(-3px)}
-#top li,#top [class*="rounded-full"]{backdrop-filter:blur(4px)}
+/* Surfaces and text */
+.bg-cream-50{background-color:#fdfaf5!important}.bg-cream-100{background-color:#f7f0e6!important}.bg-cream-200{background-color:#f1e6d4!important}
+.border-cream-200{border-color:var(--line)!important}
+.text-taupe-900{color:var(--ink)!important}.text-taupe-800{color:#3d2c20!important}.text-taupe-700{color:#574335!important}
+.text-taupe-600{color:#6f5947!important}.text-taupe-500{color:#7d6a5a!important}.text-taupe-400{color:#8a7562!important}
+.border-taupe-200{border-color:#e9ddcb!important}.border-taupe-300{border-color:#dccbb2!important}
+.bg-taupe-800{background-color:#3a281a!important}.hover\:bg-taupe-900:hover{background-color:#2b1d12!important}
+.shadow-soft{box-shadow:0 1px 2px rgba(62,42,25,.04),0 10px 28px rgba(62,42,25,.05)!important}
+.hover\:shadow-lift:hover{box-shadow:0 2px 4px rgba(62,42,25,.05),0 18px 38px rgba(62,42,25,.09)!important}
+.rounded-3xl{border-radius:1rem!important}
+input,select,textarea{background-color:#ffffff;color:var(--ink)}
 
-/* Trust strip under hero */
-main>div{border:none!important;background:linear-gradient(95deg,#402d1e,#6b4e35 55%,#8a5527)!important;box-shadow:0 18px 36px -20px rgba(46,32,21,.7)}
-main>div,main>div *{color:#fffbf3!important}
-main>div svg{color:#e8c9a0!important}
+/* Announcement strip and trust bar: light sand, dark text */
+.bg-taupe-800.text-cream-100{background-color:var(--sand)!important;color:var(--brown)!important;border-bottom:1px solid var(--line)}
+header+div{background-color:var(--sand)!important;border-bottom:1px solid var(--line)!important}
+header+div,header+div *{color:var(--brown)!important}
 
-/* Section headings and alternating cream/sand/tan backgrounds */
-main h2{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,3.1rem)!important;line-height:1.12;color:#402d1e!important;text-wrap:balance}
-main h2::after{content:"";display:block;width:92px;height:4px;margin-top:.7rem;border-radius:99px;background:linear-gradient(90deg,#a9874f,#c68b4e,#8a5527)}
-#occasions{background:linear-gradient(180deg,#fffbf3,#f6ead8)!important}
-#occasions h2::after{margin-inline:auto}
-main section:nth-of-type(3){background:radial-gradient(640px 340px at 95% 0%,rgba(216,185,138,.4),transparent 60%),linear-gradient(180deg,#f1e0c8,#f6ead8 70%,#fffbf3)!important;border-top:1px solid rgba(169,135,79,.3);border-bottom:1px solid rgba(169,135,79,.3)}
-#shop{background:radial-gradient(700px 380px at 0% 0%,rgba(217,168,108,.3),transparent 60%),linear-gradient(180deg,#fffbf3,#f6ead8 60%,#f1e0c8)!important}
-main section:nth-of-type(5){background:linear-gradient(180deg,#f6ead8,#ebd9be 70%,#fffbf3)!important}
-#about{background:radial-gradient(620px 360px at 90% 10%,rgba(216,185,138,.4),transparent 60%),linear-gradient(125deg,#f6ead8,#ebd9be 55%,#f3dfc4)!important}
-#about img{border-radius:2rem!important;border:3px solid rgba(255,251,243,.9);box-shadow:0 30px 56px -22px rgba(84,59,39,.45)}
+/* Header: white, dark wordmark and navigation, thin light border */
+header{background-color:#ffffff!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header a[href="#top"]{color:var(--ink)!important;letter-spacing:.32em}
+header nav a{color:#3d2c20!important;font-weight:500;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem}
+header nav a:hover{color:var(--cognac)!important}
+header nav[aria-label="Mobile"]{background-color:#ffffff!important;border-top:1px solid var(--line)!important}
+header input{background-color:#ffffff!important;border:1px solid #e2d3ba!important;color:var(--ink)!important}
+header input::placeholder{color:#97826f!important}
 
-/* Shop by Occasion: leather-shade tiles */
-#occasions button{border:none!important;border-radius:1.6rem!important;padding:1.7rem 1.2rem!important;box-shadow:0 20px 38px -18px rgba(64,45,30,.5);transition:transform .3s ease,box-shadow .3s ease;text-align:left}
-#occasions button:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 48px -18px rgba(64,45,30,.6)}
-#occasions button,#occasions button *{color:#fffbf3!important}
-#occasions button svg{background:rgba(255,251,243,.2);border:1px solid rgba(255,251,243,.45);border-radius:999px;padding:.55rem;width:3rem;height:3rem}
-#occasions .grid>*:nth-child(1) button,#occasions button:nth-of-type(1){background:linear-gradient(135deg,#c99a63,#a97a45)!important}
-#occasions .grid>*:nth-child(2) button,#occasions button:nth-of-type(2){background:linear-gradient(135deg,#9a6535,#7a4e26)!important}
-#occasions .grid>*:nth-child(3) button,#occasions button:nth-of-type(3){background:linear-gradient(135deg,#b98a56,#8f683c)!important}
-#occasions .grid>*:nth-child(4) button,#occasions button:nth-of-type(4){background:linear-gradient(135deg,#5d3f27,#402d1e)!important}
-#occasions .grid>*:nth-child(5) button,#occasions button:nth-of-type(5){background:linear-gradient(135deg,#c68b4e,#9a6535)!important}
-#occasions .grid>*:nth-child(6) button,#occasions button:nth-of-type(6){background:linear-gradient(135deg,#402d1e,#85664a)!important}
+/* Hero: light ivory, dark text on the left, clean edge-to-edge photo */
+#top{background-color:var(--ivory)!important;background-image:none!important;overflow:hidden}
+#top>div{max-width:none!important;padding:0!important}
+#top div[aria-hidden="true"]{display:none!important}
+#top>div>div{display:grid;gap:0!important;align-items:stretch!important}
+#top>div>div>div:first-child{align-self:center;width:100%;max-width:680px;margin:0 auto;padding:4.5rem 3rem 4.5rem clamp(1.5rem,6vw,6rem)}
+#top h1{color:var(--ink)!important;font-size:clamp(2.7rem,5vw,4.4rem);line-height:1.06;letter-spacing:-.01em}
+#top p{color:var(--muted)!important;font-size:1.08rem;line-height:1.75}
+#top .relative.mx-auto{max-width:none!important;width:100%;height:100%;min-height:620px;border-radius:0!important;box-shadow:none!important}
+#top .relative.mx-auto>div{display:none!important}
+#top .relative.mx-auto img{object-position:50% 56%!important}
+@media (max-width:1023px){#top>div>div>div:first-child{padding:3rem 1.5rem 2.75rem}#top .relative.mx-auto{min-height:500px;height:520px}}
 
-/* Product cards: warm white, tan border, soft brown shadow */
-article{background:linear-gradient(180deg,#fffdf8,#fff6e8);border:1px solid rgba(222,194,158,.8);border-radius:1.6rem;padding:.65rem .65rem 1.1rem;box-shadow:0 16px 36px -18px rgba(84,59,39,.35);transition:transform .35s ease,box-shadow .35s ease}
-article:hover{transform:translateY(-8px);box-shadow:0 30px 52px -20px rgba(84,59,39,.5)}
-article>div:first-child{border-radius:1.2rem!important;box-shadow:none!important;background:#f6ead8}
-article img{transition:transform .7s ease}
-article:hover img{transform:scale(1.08)}
-article h3{font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.3;color:#402d1e!important}
-article .text-taupe-900{color:#2e2015!important}
-article span.bg-taupe-900{background:#8a5527!important;color:#fffbf3!important}
-article span.bg-blush-500{background:#b07a3f!important;color:#fffbf3!important}
-article span.bg-blush-100{background:#f3dfc4!important;color:#8a5527!important}
-article span.bg-white\/90{background:rgba(255,246,232,.92)!important;color:#6b4e35!important}
+/* Sections: white alternating with very light ivory and sand */
+section h2{color:var(--ink)!important;letter-spacing:-.01em}
+#occasions{background-color:#ffffff!important}
+#occasions button{border:1px solid #ead9c2!important;box-shadow:none!important}
+#occasions button:hover{border-color:#d9c6ab!important;box-shadow:0 10px 26px rgba(62,42,25,.07)!important}
+#shop{background-color:#ffffff!important}
+#about,#delivery{background-color:#f7f0e6!important}
 
-/* Buttons, filters, inputs */
-main a.bg-taupe-900,main button.bg-taupe-900{background:linear-gradient(95deg,#6f421e,#8a5527)!important;color:#fffbf3!important}
-main a.bg-sage-500,main button.bg-sage-500,main a.bg-sage-600{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;color:#fff!important}
-#shop input,#shop select{background:#fffdf8!important;border:1.5px solid rgba(169,135,79,.55)!important;border-radius:999px!important;box-shadow:0 10px 24px -14px rgba(84,59,39,.4);color:#402d1e!important}
-#shop input:focus,#shop select:focus{outline:2px solid rgba(138,85,39,.4);border-color:#8a5527!important}
-main button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
-main button:hover{transform:translateY(-1px)}
+/* Product cards: pure white, light border, photo on near-white */
+#shop article,#best-sellers article,#new-arrivals article{background-color:#ffffff!important;border:1px solid #eee3d3!important}
 
-/* Footer: chocolate leather, cream/tan text, muted bronze headings */
-footer{background:radial-gradient(640px 320px at 90% 0%,rgba(198,139,78,.35),transparent 60%),linear-gradient(160deg,#2e2015,#402d1e 55%,#3a2818)!important;border-top:3px solid rgba(194,160,107,.7);color:#f0e2d0}
-footer h2::after{display:none}
-footer h3,footer h4{color:#d8b98a!important;font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em}
-footer a{color:#ebd9be}
-footer a:hover{color:#e8c9a0!important}
+/* Footer: light ivory, dark text, thin top border */
+footer{background-color:var(--ivory)!important;color:#574335!important;border-top:1px solid var(--line)!important}
+footer .text-cream-50,footer .font-serif{color:var(--ink)!important}
+footer .text-cream-200\/70,footer .text-cream-100{color:#574335!important}
+footer a{color:#574335!important}footer a:hover{color:var(--cognac)!important}
+footer .border-white\/10{border-color:var(--line)!important}
 
-/* Floating WhatsApp, muted green */
-a[href*="wa.me"][class*="fixed"]{background:linear-gradient(95deg,#4a6346,#6e8b67)!important;box-shadow:0 18px 36px -10px rgba(74,99,70,.65)!important;border:2px solid rgba(255,251,243,.85)}
-
-@media (max-width:640px){#top h1{font-size:2.75rem!important}header a[href="#top"]{font-size:1.3rem!important}main h2{font-size:2rem!important}article{padding:.5rem .5rem .9rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* Hero: full-bleed photo banner with white text, no beige panel.
-   hero.jpg fills the whole section edge to edge as a softened cover layer
-   behind the text, while the same photo stays sharp on the right so the
-   purse and chain bracelet are not cropped out of the wide banner. */
-#top{position:relative;display:flex;align-items:center;min-height:620px;overflow:hidden;background:#2e2015!important;color:#fff}
-#top::before{content:"";position:absolute;inset:-24px;z-index:0;background-image:url("../public/hero.jpg");background-size:cover;background-position:72% 38%;filter:blur(3px) brightness(.6) saturate(1.05);transform:scale(1.04);pointer-events:none}
-#top::after{content:"";position:absolute;inset:0;width:auto;height:auto;z-index:2;border:none;border-radius:0;background:linear-gradient(90deg,rgba(28,16,7,.9) 0%,rgba(40,25,13,.76) 34%,rgba(46,32,21,.44) 55%,rgba(46,32,21,.1) 78%,rgba(46,32,21,0) 100%);pointer-events:none}
-#top>div{position:relative;z-index:3;width:100%}
-#top>div>div:last-child{position:static}
-#top img{position:absolute;top:0;right:0;z-index:1;width:52%;height:100%;max-width:none;object-fit:cover;object-position:56% 36%;border:none!important;border-radius:0!important;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
-#top img:hover{transform:none}
-#top h1{color:#fff!important;background:none;-webkit-text-fill-color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.45)}
-#top p{color:rgba(255,255,255,.94)!important;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-#top>div>div:first-child>p:first-child{color:#fff!important}
-#top li{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-#top li svg{color:#f3cf9a!important}
-#top a[href="#shop"]{background:#fff!important;color:#402d1e!important;border-color:#fff!important}
-#top a[href="#shop"]:hover{background:#f6ead8!important}
-#top a[href*="wa.me"]{border:1px solid rgba(255,255,255,.4)!important}
-@media (max-width:1023px){#top{min-height:640px}#top img{width:100%;object-position:64% 22%;-webkit-mask-image:none;mask-image:none}#top::after{background:linear-gradient(180deg,rgba(28,16,7,.86) 0%,rgba(40,25,13,.74) 52%,rgba(40,25,13,.5) 100%)}}
-#top>div>div:last-child{overflow:visible;box-shadow:none;border-radius:0}
-#top>div>div:last-child>div{display:none}
-
-
+@keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.animate-fade-up{animation:fade-up .7s ease both}
+@media (prefers-reduced-motion:reduce){.animate-fade-up{animation:none}html{scroll-behavior:auto}}
