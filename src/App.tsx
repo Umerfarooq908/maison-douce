@@ -133,7 +133,7 @@ function TrustBar() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-cream-100">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.1fr] md:py-14 lg:py-16">
         <div className="text-center md:text-left">
           <p className="mb-4 flex items-center justify-center gap-2 text-xs tracking-widest2 uppercase text-blush-500 md:justify-start">
             <Sparkles className="h-4 w-4" strokeWidth={1.5} />
@@ -167,17 +167,13 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative mx-auto grid max-w-md grid-cols-2 gap-4">
+        <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] shadow-2xl md:max-w-none">
           <img
-            src="https://images.pexels.com/photos/8989582/pexels-photo-8989582.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-            alt="Beige handbag with bracelets"
-            className="aspect-[3/4] w-full rounded-2xl object-cover shadow-lg"
+            src={`${import.meta.env.BASE_URL}hero.jpg`}
+            alt="Woman in a cream outfit holding a beige leather purse, with a chain bracelet on her wrist"
+            className="h-[440px] w-full object-cover object-[center_28%] sm:h-[560px] md:h-[640px]"
           />
-          <img
-            src="https://images.pexels.com/photos/40192680/pexels-photo-40192680.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-            alt="Brown handbag with teddy bear charm"
-            className="mt-8 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg"
-          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-taupe-900/10 via-transparent to-cream-50/10" />
         </div>
       </div>
     </section>
