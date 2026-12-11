@@ -171,7 +171,7 @@ function Hero() {
           <img
             src={`${import.meta.env.BASE_URL}hero.jpg`}
             alt="Woman in a cream outfit holding a beige leather purse, with a chain bracelet on her wrist"
-            className="h-[440px] w-full object-cover object-[center_28%] sm:h-[560px] md:h-[640px]"
+            className="h-[420px] w-full object-cover object-[center_30%] sm:h-[500px] md:h-[540px]"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-taupe-900/10 via-transparent to-cream-50/10" />
         </div>
