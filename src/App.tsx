@@ -68,11 +68,8 @@ function Header() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <a href="#top" className="flex items-baseline gap-1">
-          <span className="font-serif text-2xl tracking-wide text-taupe-900">
-            Maison
-          </span>
-          <span className="font-serif text-2xl italic text-blush-500">
-            Douce
+          <span className="font-serif text-[28px] font-semibold tracking-[0.35em] text-taupe-900">
+            YSM
           </span>
         </a>
         <nav className="hidden items-center gap-8 text-sm tracking-wide text-taupe-600 md:flex">
@@ -157,7 +154,7 @@ function Hero() {
             </a>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                'Hello Maison Douce! I would like to place an order.'
+                'Hello YSM! I would like to place an order.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -362,7 +359,7 @@ function About() {
           Made with a soft touch
         </h2>
         <p className="mt-4 leading-relaxed text-taupe-600">
-          Maison Douce began with a simple idea: the smallest details bring the
+          YSM began with a simple idea: the smallest details bring the
           most joy. What started as a table of handmade charms for friends has
           grown into a small studio in Karachi, sending soft, elegant
           accessories to handbag lovers across Pakistan and around the world.
@@ -411,7 +408,7 @@ function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <p className="font-serif text-2xl">
-              Maison <span className="italic text-blush-300">Douce</span>
+              <span className="font-semibold tracking-[0.35em] text-blush-300">YSM</span>
             </p>
             <p className="mt-2 max-w-xs text-sm text-cream-200/70">
               Soft, elegant accessories for every handbag. Designed in Karachi,
@@ -435,7 +432,7 @@ function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4" strokeWidth={1.5} />
-                hello@maison-douce.example
+                hello@ysm.example
               </p>
             </div>
           </div>
@@ -523,7 +520,7 @@ function Footer() {
           </div>
         </div>
         <div className="mt-10 border-t border-cream-200/10 pt-6 text-center text-xs text-cream-200/50">
-          © {new Date().getFullYear()} Maison Douce. All rights reserved.
+          © {new Date().getFullYear()} YSM. All rights reserved.
         </div>
       </div>
     </footer>
