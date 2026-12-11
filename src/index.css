@@ -102,3 +102,8 @@ footer a:hover{color:#9a5b2e!important}
 @media (max-width:1023px){#top div:has(>h1){padding-left:1.5rem!important;padding-right:1.5rem!important}}
 
 
+
+article .bg-blush-100{color:#ffffff!important}
+article span[class*="bg-taupe"]{background-color:#eef0e6!important;color:#4f6b4c!important}
+
+
