@@ -67,7 +67,7 @@ function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <a href="#top" className="flex items-baseline gap-1">
+        <a href="#top" className="flex items-center gap-2 sm:gap-3"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="YSM" className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12" />
           <span className="font-serif text-[28px] font-semibold tracking-[0.35em] text-taupe-900">
             YSM
           </span>
@@ -408,7 +408,7 @@ function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <p className="font-serif text-2xl">
-              <span className="font-semibold tracking-[0.35em] text-blush-300">YSM</span>
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="YSM" className="mb-3 block h-14 w-14 object-contain sm:h-16 sm:w-16" /><span className="font-semibold tracking-[0.35em] text-blush-300">YSM</span>
             </p>
             <p className="mt-2 max-w-xs text-sm text-cream-200/70">
               Soft, elegant accessories for every handbag. Designed in Karachi,
